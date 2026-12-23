@@ -343,10 +343,9 @@ out_free_obj:
 
 static int asus_wmi_update_buffer(int source)
 {
-	struct acpi_buffer output = { ACPI_ALLOCATE_BUFFER, NULL };
 	u32 args[] = {source, 0};
 
-	return asus_wmi_call_method(ASUSWMI_METHODID_UPDATE_BUFFER, args, &output);
+	return asus_wmi_call_method(ASUSWMI_METHODID_UPDATE_BUFFER, args, NULL);
 }
 
 static int asus_wmi_get_sensor_value(u8 index, long *value)
